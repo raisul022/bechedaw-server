@@ -12,6 +12,12 @@ function createAuth() {
     secret: env.betterAuthSecret,
     baseURL: env.betterAuthUrl,
     trustedOrigins: [env.clientUrl, 'http://localhost:3000'],
+    advanced: {
+      defaultCookieAttributes: {
+        sameSite: env.nodeEnv === 'production' ? 'none' : 'lax',
+        secure: env.nodeEnv === 'production',
+      },
+    },
     emailAndPassword: {
       enabled: true,
       minPasswordLength: 6,
